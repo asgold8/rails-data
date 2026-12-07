@@ -23,6 +23,7 @@ Code is copied into the image (not mounted), so rebuild with `--build` after cha
 ## Native setup
 
 1. Install the Ruby version in [`.ruby-version`](.ruby-version) with a version manager such as [mise](https://mise.jdx.dev) or rbenv. macOS's built-in Ruby is too old.
+   mise users: run `mise settings add idiomatic_version_file_enable_tools ruby` once so mise reads `.ruby-version`.
 2. Then:
 
 ```bash
