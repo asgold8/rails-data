@@ -43,7 +43,7 @@ Options, in rough order of effort:
 
 1. **Paginate + limit** (section 2) so we only ever need the top N.
 2. **Cache** the first page of each provider's feed, invalidated when one of their clients posts.
-3. **Denormalized feed table**, e.g. `provider_feed_items (provider_id, journal_entry_id, created_at)` with an index on `(provider_id, created_at, id)`, written when an entry is posted (fan-out on write). Reads become one index range scan. Costs: write amplification, and backfill/cleanup when enrollments change.
+3. **Denormalized feed table**, e.g. `provider_feed_items (provider_id, journal_entry_id, created_at)` with an index on `(provider_id, created_at, journal_entry_id)`, written when an entry is posted (fan-out on write). Reads become one index range scan. Costs: write amplification, and backfill/cleanup when enrollments change.
 
 ## 5. Partitioning, and moving to Postgres first
 
